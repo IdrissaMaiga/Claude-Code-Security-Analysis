@@ -368,11 +368,30 @@ This is documented in [anthropics/claude-code#18726](https://github.com/anthropi
 
 ## Responsible Disclosure
 
-This concern was reported through [HackerOne's Vulnerability Disclosure Program](https://hackerone.com/anthropic) (Report #3642470) **before** any testing was performed. No systems were tested without authorization. No exploitation was attempted. The analysis was conducted entirely through:
+This concern was reported through [HackerOne's Vulnerability Disclosure Program](https://hackerone.com/anthropic) **before** any testing was performed.
+
+| Detail | Value |
+|--------|-------|
+| **Platform** | [HackerOne](https://hackerone.com/anthropic) |
+| **Report ID** | #3642470 |
+| **Researcher** | [Idrissa Maiga](https://hackerone.com/IdrissaMaiga) |
+| **Status** | Submitted and under review by Anthropic's security team |
+| **Severity Assessed** | No exploitable vulnerability (see analysis above) |
+
+**Disclosure timeline:**
+1. **2026-03-31** — Claude Code source became publicly accessible via npm distribution
+2. **2026-03-31** — Static code analysis performed (no systems tested, no exploitation attempted)
+3. **2026-04-01** — Report #3642470 submitted to Anthropic via HackerOne VDP
+4. **2026-04-01** — Live API tests conducted using researcher's own authenticated account
+5. **2026-04-01** — Full analysis and test results published to this repository
+
+The analysis was conducted entirely through:
 
 1. Static code analysis of publicly distributed Claude Code bundles
 2. Reviewing official Anthropic API documentation
-3. Standard API calls using authenticated credentials
+3. Standard API calls using the researcher's own authenticated credentials
+4. No systems were tested without authorization
+5. No exploitation was attempted
 
 ---
 
@@ -380,11 +399,21 @@ This concern was reported through [HackerOne's Vulnerability Disclosure Program]
 
 | Source | Link |
 |--------|------|
+| HackerOne Report #3642470 | [hackerone.com/reports/3642470](https://hackerone.com/reports/3642470) |
+| Anthropic VDP (HackerOne) | [hackerone.com/anthropic](https://hackerone.com/anthropic) |
 | Anthropic Rate Limits | [platform.claude.com/docs/en/api/rate-limits](https://platform.claude.com/docs/en/api/rate-limits) |
 | Token Counting API | [platform.claude.com/docs/en/build-with-claude/token-counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) |
 | Rate Limits Support Article | [support.claude.com/en/articles/8243635](https://support.claude.com/en/articles/8243635-our-approach-to-api-rate-limits) |
 | GitHub Issue #18726 | [anthropics/claude-code#18726](https://github.com/anthropics/claude-code/issues/18726) |
 | Token Bucket Algorithm | [Wikipedia](https://en.wikipedia.org/wiki/Token_bucket) |
+
+---
+
+## Author
+
+**Idrissa Maiga**  
+Software Developer | Security Researcher  
+[GitHub](https://github.com/IdrissaMaiga) | [HackerOne](https://hackerone.com/IdrissaMaiga) | [LinkedIn](https://www.linkedin.com/in/idrissa-maiga/)
 
 ---
 
