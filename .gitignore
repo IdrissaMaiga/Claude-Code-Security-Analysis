@@ -1,0 +1,10 @@
+# Credentials - NEVER commit
+.credentials.json
+*.credentials*
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc

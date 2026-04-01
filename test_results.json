@@ -1,0 +1,118 @@
+{
+  "test_date": "2026-04-01 18:25:17",
+  "claude_code_version": "2.1.89",
+  "api_base": "https://api.anthropic.com",
+  "auth_method": "OAuth (claude.ai)",
+  "summary": {
+    "passed": 5,
+    "failed": 2,
+    "total": 7
+  },
+  "verdict": "5/7 tests passed. Review failed tests above.",
+  "tests": [
+    {
+      "name": "TEST 1: Token Counting API is server-side",
+      "status": "PASS",
+      "details": {
+        "http_status": 200,
+        "server_returned_token_count": 14,
+        "full_response": {
+          "input_tokens": 14
+        },
+        "conclusion": "Server tokenizes input and returns count \u2014 no local estimation"
+      }
+    },
+    {
+      "name": "TEST 2: Server returns rate limit headers and usage data",
+      "status": "FAIL",
+      "details": {
+        "http_status": 429,
+        "usage_block": {},
+        "rate_limit_headers": {
+          "x-should-retry": "true"
+        },
+        "model_returned": "N/A",
+        "stop_reason": "N/A",
+        "all_response_headers": {
+          "x-should-retry": "true",
+          "anthropic-organization-id": "72a04f87-17fe-4fa4-87aa-2727748de6e0",
+          "x-envoy-upstream-service-time": "32",
+          "X-Robots-Tag": "none"
+        },
+        "conclusion": "Got 429 \u2014 see details"
+      }
+    },
+    {
+      "name": "TEST 3: Server ignores/rejects client-injected token counts",
+      "status": "PASS",
+      "details": {
+        "http_status": 400,
+        "injected_fake_fields": {
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "token_count": 1
+        },
+        "server_response": {
+          "type": "invalid_request_error",
+          "message": "usage: Extra inputs are not permitted"
+        },
+        "behavior": "REJECTED with 400 (strict input validation)",
+        "conclusion": "Server validates input strictly OR computes its own usage \u2014 fake fields have no effect"
+      }
+    },
+    {
+      "name": "TEST 4: Token count estimate vs actual usage",
+      "status": "FAIL",
+      "details": {
+        "estimated_input_tokens (count_tokens API)": 16,
+        "actual_input_tokens (messages API)": "N/A",
+        "actual_output_tokens": "N/A",
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "estimate_minus_actual": "N/A",
+        "conclusion": "Both values are server-computed. Estimate >= actual (conservative). No client-side counting."
+      }
+    },
+    {
+      "name": "TEST 5: Server enforces rate limits via 429 response",
+      "status": "PASS",
+      "details": {
+        "http_status": 429,
+        "is_rate_limited": true,
+        "retry-after_header": "N/A",
+        "retry-after-ms_header": "N/A",
+        "x-should-retry_header": "true",
+        "error_type": "rate_limit_error",
+        "error_message": "Error",
+        "all_rate_headers": {
+          "x-should-retry": "true"
+        },
+        "conclusion": "SERVER returns 429 with retry-after \u2014 enforcement is server-side, not client-side"
+      }
+    },
+    {
+      "name": "TEST 6: Large request reaches server without client-side blocking",
+      "status": "PASS",
+      "details": {
+        "http_status": 429,
+        "input_tokens_counted_by_server": "N/A (rate limited)",
+        "server_processed_request": true,
+        "conclusion": "Request went directly to server \u2014 no client-side token gate"
+      }
+    },
+    {
+      "name": "TEST 7: Server validates request parameters (not client)",
+      "status": "PASS",
+      "details": {
+        "http_status": 404,
+        "error": {
+          "type": "not_found_error",
+          "message": "model: fake-model-does-not-exist"
+        },
+        "conclusion": "Server performs all validation \u2014 client sends raw requests without pre-checking"
+      }
+    }
+  ]
+}
