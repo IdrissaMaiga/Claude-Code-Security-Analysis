@@ -1,5 +1,9 @@
 # Claude Code Security Analysis: Token Counting & Rate Limit Enforcement
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Security](https://img.shields.io/badge/Security_Research-red?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-7%2F7_Passing-brightgreen?style=flat-square)
+
 > **Is Claude Code's rate limiting enforced client-side or server-side?**  
 > A comprehensive security analysis with static code review, live API testing, and architectural deep-dive.
 
